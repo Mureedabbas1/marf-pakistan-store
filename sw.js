@@ -1,5 +1,5 @@
 /* MARF PWA service worker. Network-first pages; cache only same-origin shell/assets. */
-const CACHE="marf-pakistan-pwa-v1";
+const CACHE="marf-pakistan-pwa-v2";
 const SHELL=["/","/manifest.webmanifest","/favicon.svg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
