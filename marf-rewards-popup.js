@@ -56,12 +56,12 @@
           <p class="marf-rp-sub">Join the MARF Rewards Club and turn eligible purchases into points, exclusive membership value and savings on future orders.</p>
           <div class="marf-rp-welcome"><div class="marf-rp-star">✦</div><div><strong>30 Welcome Points — on us</strong><span>New Silver members receive 30 one-time welcome points when they create an account. Welcome points count toward tier progress.</span></div></div>
           <div class="marf-rp-grid">
-            <article class="marf-rp-tier"><h3>Silver</h3><div class="marf-rp-rate">1 point = PKR 1</div><p>Starting membership<br>0–1,199 points</p></article>
-            <article class="marf-rp-tier"><h3>Gold</h3><div class="marf-rp-rate">1 point = PKR 1.50</div><p>Unlock at 1,200 points<br>Higher value per point</p></article>
-            <article class="marf-rp-tier"><h3>Privé</h3><div class="marf-rp-rate">1 point = PKR 2</div><p>Unlock at 2,500 points<br>Our highest points value</p></article>
+            <article class="marf-rp-tier"><h3>Silver</h3><div class="marf-rp-rate">100 points = PKR 10</div><p>Starting membership<br>0–1,199 points</p></article>
+            <article class="marf-rp-tier"><h3>Gold</h3><div class="marf-rp-rate">100 points = PKR 10</div><p>Unlock at 1,200 points<br>Higher membership status</p></article>
+            <article class="marf-rp-tier"><h3>Privé</h3><div class="marf-rp-rate">100 points = PKR 10</div><p>Unlock at 2,500 points<br>Our highest membership status</p></article>
           </div>
           <div class="marf-rp-section"><h4>How you earn points</h4><ul class="marf-rp-list">
-            <li>Earn 10 points per complete PKR 500 of eligible merchandise, plus 10 bonus points per complete PKR 1,000. Examples: PKR 500 = 10 points; PKR 1,000 = 30; PKR 1,500 = 40; PKR 2,000 = 60; PKR 2,500 = 70; PKR 3,000 = 90.</li>
+            <li>Earn 5 points per complete PKR 100 of eligible merchandise. Examples: PKR 100 = 5 points; PKR 500 = 25; PKR 1,000 = 50; PKR 2,000 = 100.</li>
             <li>Points are added after the order is marked <strong>Delivered</strong>.</li>
             <li>Tier upgrades happen automatically at 1,200 points for Gold and 2,500 for Privé.</li>
             <li>Your membership tier does not automatically downgrade.</li>
