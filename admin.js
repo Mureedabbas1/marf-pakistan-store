@@ -348,7 +348,7 @@
 
   /* ---------------- Orders ---------------- */
   async function loadOrders() {
-    const { data, error } = await client.from('orders').select('id,order_number,customer_name,phone,email,shipping_address,notes,city,subtotal_pkr,shipping_pkr,packaging_fee_pkr,total_pkr,status,created_at').order('created_at', { ascending: false }).limit(100);
+    const { data, error } = await client.from('orders').select('id,order_number,customer_name,phone,email,shipping_address,notes,city,subtotal_pkr,shipping_pkr,packaging_fee_pkr,points_redeemed,loyalty_discount_pkr,total_pkr,status,created_at').order('created_at', { ascending: false }).limit(100);
     if (error) { const m = '<tr><td colspan="5" class="empty">Could not load orders: ' + safe(error.message) + '</td></tr>'; $('orders-table').innerHTML = m; $('recent-orders').innerHTML = m; return; }
     state.orders = data || [];
     const { data: items, error: itemError } = await client.from('order_items').select('order_id,product_id,quantity,unit_price_pkr,line_total_pkr,unit_cost_pkr');
@@ -386,7 +386,7 @@
       '<div class="d-sec"><h4>Delivery address</h4><div class="d-box">' + safe(o.shipping_address || 'No address saved. Open the order in the database for details.') + '</div></div>' +
       (o.notes ? '<div class="d-sec"><h4>Customer note</h4><div class="d-box">' + safe(o.notes) + '</div></div>' : '') +
       '<div class="d-sec"><h4>Items</h4><div class="d-lines">' + ((items || []).length ? items.map(i => '<div class="d-line"><span>' + safe(i.product_name) + '<small>Sale ' + pkr(i.unit_price_pkr) + ' × ' + Number(i.quantity) + ' · Cost ' + (i.unit_cost_pkr == null ? 'Not saved' : pkr(i.unit_cost_pkr)) + ' each</small></span><strong>' + pkr(i.line_total_pkr) + '</strong></div>').join('') : '<p class="muted sm">No items found.</p>') + '</div></div>' +
-      '<div class="d-total"><div><span>Product subtotal</span><span>' + pkr(o.subtotal_pkr) + '</span></div><div><span>Delivery fee</span><span>' + (o.shipping_pkr == null ? 'TBD' : pkr(o.shipping_pkr)) + '</span></div><div><span>Packaging fee</span><span>' + pkr(o.packaging_fee_pkr || 0) + '</span></div><div><strong>Total COD</strong><strong>' + (o.total_pkr == null ? 'TBD' : pkr(o.total_pkr)) + '</strong></div></div>';
+      '<div class="d-total"><div><span>Product subtotal</span><span>' + pkr(o.subtotal_pkr) + '</span></div>' + (Number(o.loyalty_discount_pkr || 0) > 0 ? '<div><span>MARF points discount (' + Number(o.points_redeemed || 0) + ' points)</span><span>−' + pkr(o.loyalty_discount_pkr) + '</span></div>' : '') + '<div><span>Delivery fee</span><span>' + (o.shipping_pkr == null ? 'TBD' : pkr(o.shipping_pkr)) + '</span></div><div><span>Packaging fee</span><span>' + pkr(o.packaging_fee_pkr || 0) + '</span></div><div><strong>Total COD</strong><strong>' + (o.total_pkr == null ? 'TBD' : pkr(o.total_pkr)) + '</strong></div></div>';
   }
   function closeDrawer() { const d = $('order-drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
   $('drawer-close').addEventListener('click', closeDrawer);
