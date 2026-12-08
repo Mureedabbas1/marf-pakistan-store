@@ -20,7 +20,7 @@
   const discountRow = document.getElementById('loyalty-discount-row');
   const discountBox = document.getElementById('checkout-loyalty-discount');
   const estimatedTotalBox = document.getElementById('checkout-estimated-total');
-  const pointValue = () => memberTier === 'prive' ? 2 : memberTier === 'gold' ? 1.5 : 1;
+  const pointValue = () => 0.10;
   const eligiblePoints = subtotal => Math.min(memberPoints, Math.floor(Math.max(0, Number(subtotal)||0) / pointValue()));
   async function loadMemberPoints() {
     const {data:{session}} = await client.auth.getSession();
@@ -46,7 +46,7 @@
     if (!currentUser) pointsStatus.innerHTML = 'Sign in to <a href="account.html" style="color:#e2c58e;text-decoration:underline">My MARF</a> to use points. You can still place an order without using points.';
     else if (!hasMinimum) pointsStatus.textContent = 'Your current balance is '+available.toLocaleString('en-PK')+' points. You need at least 100 points to use this option.';
     else if (cart.size>0 && !orderCanUse) pointsStatus.textContent = 'You have '+available.toLocaleString('en-PK')+' points, but this merchandise subtotal is too low to redeem at least 100. Your points will remain saved.';
-    else pointsStatus.textContent = 'Available: '+available.toLocaleString('en-PK')+' points · '+(memberTier==='prive'?'PKR 2':memberTier==='gold'?'PKR 1.50':'PKR 1')+' per point. Select to use all eligible points for this order.';
+    else pointsStatus.textContent = 'Available: '+available.toLocaleString('en-PK')+' points · '+'100 points = PKR 10. Select to use all eligible points for this order.';
     if (pointsToggle.checked && (pointsToggle.disabled || !orderCanUse)) pointsToggle.checked = false;
   }
   const money = n => new Intl.NumberFormat('en-PK',{style:'currency',currency:'PKR',maximumFractionDigits:0}).format(Number(n||0));
